@@ -50,6 +50,7 @@ import io.questdb.std.str.Utf8s;
 import org.jetbrains.annotations.TestOnly;
 
 import java.io.Closeable;
+import java.util.Locale;
 import java.util.concurrent.atomic.AtomicLong;
 
 public class LogRollingFileWriter extends SynchronizedJob implements Closeable, LogWriter {
@@ -183,7 +184,7 @@ public class LogRollingFileWriter extends SynchronizedJob implements Closeable, 
         }
 
         if (rollEvery != null) {
-            switch (rollEvery.trim().toUpperCase()) {
+            switch (rollEvery.trim().toUpperCase(Locale.ROOT)) {
                 case "DAY":
                     rollDeadlineFunction = this::getNextDayDeadline;
                     break;

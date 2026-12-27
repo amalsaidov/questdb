@@ -68,6 +68,7 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.nio.file.Paths;
 import java.util.Comparator;
+import java.util.Locale;
 import java.util.Properties;
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -565,7 +566,7 @@ public class LogFactory implements Closeable {
         int level = 0;
         if (levelStr != null) {
             for (String s : levelStr.split(",")) {
-                switch (s.toUpperCase()) {
+                switch (s.toUpperCase(Locale.ROOT)) {
                     case "DEBUG":
                         level |= LogLevel.DEBUG;
                         break;
@@ -634,7 +635,7 @@ public class LogFactory implements Closeable {
 
     private static String getProperty(final Properties properties, String key) {
         if (envEnabled) {
-            final String envKey = "QDB_LOG_" + key.replace('.', '_').toUpperCase();
+            final String envKey = "QDB_LOG_" + key.replace('.', '_').toUpperCase(Locale.ROOT);
             final String envValue = System.getenv(envKey);
             if (envValue == null) {
                 return properties.getProperty(key);
